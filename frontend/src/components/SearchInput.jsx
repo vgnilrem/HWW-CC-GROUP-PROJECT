@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+"use client";
+
 import { Search } from "lucide-react";
 
 export default function SearchInput({ value, onChange }) {
@@ -11,8 +11,8 @@ export default function SearchInput({ value, onChange }) {
         value={value}
         onChange={(e) => onChange(e.target.value)}
        placeholder='Search for Wellness...'
-  className="bg-[#325e43] border text-gray/400 placeholder-gray-400/90 rounded-full px-4 mx-2 my-4 py-2 pl-10 w-full focus:outline-none focus:ring-2 focus:ring-green-400 focus:border-transparent transition-all duration-200"
+  className="bg-[#325e43] border text-gray/400 placeholder-gray-400/90 rounded-full px-4 mx-2 my-4 py-2 pl-10 w-full focus:outline-hidden focus:ring-2 focus:ring-green-400 focus:border-transparent transition-all duration-200"
 />
     </form>
   );
-};
+}

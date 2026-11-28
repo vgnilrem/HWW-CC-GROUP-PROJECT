@@ -1,41 +1,36 @@
-import { useState, useEffect } from 'react';
+"use client";
+
+import { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from "motion/react";
 import { X, ArrowRight } from "lucide-react";
-import { useNavigate } from 'react-router-dom';
+import { useRouter, usePathname } from 'next/navigation';
 import SearchInput from "./SearchInput";
-import { siteContent } from "../searchData";
-import { ContactModal } from "./modals/ContactModal";
+import { siteContent } from "@/data/searchData";
 
-export default function SearchSidebar({ isOpen, onClose }) {
+export default function SearchSidebar({ isOpen, onClose, onOpenContact }) {
   const [query, setQuery] = useState('');
-  const [results, setResults] = useState([]);
-  const [contactOpen, setContactOpen] = useState(false);
-  const navigate = useNavigate();
+  const router = useRouter();
+  const pathname = usePathname();
 
-  useEffect(() => {
-    if (!query.trim()) {
-      setResults([]);
-      return;
-    }
+  const results = useMemo(() => {
+    if (!query.trim()) return [];
 
     const lower = query.toLowerCase();
 
-    const matched = siteContent.filter((item) => {
+    return siteContent.filter((item) => {
       return (
         item.title.toLowerCase().includes(lower) ||
         item.description.toLowerCase().includes(lower) ||
         item.keywords.some((kw) => kw.toLowerCase().includes(lower))
       );
     });
-
-    setResults(matched);
   }, [query]);
 
   const handleResultClick = (item) => {
     if (item.type === "modal" && item.modal === "contact") {
       onClose();
       setQuery('');
-      setContactOpen(true);
+      onOpenContact();
       return;
     }
 
@@ -43,36 +38,22 @@ export default function SearchSidebar({ isOpen, onClose }) {
     setQuery('');
 
     if (item.hash) {
-      if (window.location.pathname === item.path) {
+      if (pathname === item.path) {
         const el = document.querySelector(item.hash);
         if (el) el.scrollIntoView({ behavior: 'smooth' });
       } else {
-        navigate(item.path);
-        setTimeout(() => {
-          const el = document.querySelector(item.hash);
-          if (el) el.scrollIntoView({ behavior: 'smooth' });
-        }, 300);
+        router.push(item.path + item.hash);
       }
     } else {
-      navigate(item.path);
+      router.push(item.path);
     }
   };
 
   return (
     <>
-      {/* Contact modal — only mounts when triggered from search */}
-      {contactOpen && (
-        <ContactModal
-          isScrolled={false}
-          forceOpen={contactOpen}
-          onForceClose={() => setContactOpen(false)}
-        />
-      )}
-
       <AnimatePresence>
         {isOpen && (
           <>
-            {/* Blurred overlay */}
             <motion.div
               className="fixed inset-0 bg-black/70 backdrop-blur-[6px] z-40"
               onClick={onClose}
@@ -81,7 +62,6 @@ export default function SearchSidebar({ isOpen, onClose }) {
               exit={{ opacity: 0 }}
             />
 
-            {/* Sidebar */}
             <motion.aside
               className="fixed top-0 right-0 h-full w-96 p-4 bg-[#05000c] border-l-2 border-gray-700/50 text-gray-400 shadow-2xl z-50 flex flex-col"
               initial={{ x: "100%" }}
@@ -98,10 +78,9 @@ export default function SearchSidebar({ isOpen, onClose }) {
               <div className="flex-1 overflow-y-auto">
                 <SearchInput value={query} onChange={setQuery} />
 
-                {/* Results */}
                 <div className="mt-4 space-y-3">
                   {query.trim() && results.length === 0 && (
-                    <p className="text-gray-500 text-sm px-2">No results found for "{query}"</p>
+                    <p className="text-gray-500 text-sm px-2">No results found for &quot;{query}&quot;</p>
                   )}
 
                   {results.map((item, i) => (

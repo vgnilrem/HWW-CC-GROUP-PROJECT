@@ -16,56 +16,52 @@
 - **User Engagement**:   
 - **Social Interaction**:  
 - **Responsive Design**: Works on desktop and mobile devices.    
-- **Vite + React + Tailwind**: Modern frontend stack for fast development and performance.
+- **Next.js + React + Tailwind**: Modern frontend stack for fast development and performance.
 
 ## Installation
 
 ### Prerequisites
 
-- Node.js (v18+ recommended)  
-- npm or yarn  
+- Node.js 20.9+ (LTS recommended)
+- npm
 
 ### Steps
 
 1. **Clone the Repository**
 
 ```bash
-git clone [https://github.com/vgnilrem/HWW-CC-GROUP-PROJECT.git)
+git clone https://github.com/vgnilrem/HWW-CC-GROUP-PROJECT.git
+cd HWW-CC-GROUP-PROJECT
 ```
-
-git switch feature/back-and-frontend-PFP-and-reviews_Merling 
 
 2. **Install Frontend Dependencies**
+
 ```bash
-cd frontend/
-npm install prisma@5 @prisma/client@5
-npx prisma init (may have to initialize prisma)
-npx prisma generate
-npm install @supabase/supabase-js
+cd frontend
+npm install
 ```
 
-3. **Start the App**
+3. **Configure Environment Variables**
+
+```bash
+cp .env.example .env.local
 ```
+
+Open `.env.local` and fill in your EmailJS keys (service ID, public key, contact template, join template). `NEXT_PUBLIC_GOOGLE_CALENDAR_URL` is optional and enables the calendar embed on the Get Involved page.
+
+4. **Start the App**
+
+```bash
 npm run dev
 ```
 
-4. **Install Backend Depndencies**
-
-```
-npm install
-npx prisma generate
-```
-
-6. **Run Backend Server**
-```
-node server.js
-```
-
-7. **Login and Contact Fill Out Process instructions:**
-
-In progress
+Open http://localhost:3000 in your browser.
 
 ### Technologies
-- Frontend: Vite, React, TailwindCSS
-- Backend: Supabase
-- API: 
+
+- Next.js
+- React
+- Tailwind CSS v4
+- EmailJS
+- Zeffy
+- Supabase (planned)
