@@ -68,4 +68,4 @@ In progress
 ### Technologies
 - Frontend: Vite, React, TailwindCSS
 - Backend: Supabase
-- API: [The Movie Database (TMDb) API](https://www.themoviedb.org/?language=en-US)
+- API: 
